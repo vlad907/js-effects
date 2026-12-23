@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Glyph field</title>
+  <meta name="theme-color" content="#000000">
+  <script src="glyph-field.js" defer></script>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; }
+    html { background: #000; color-scheme: dark; }
+    body {
+      margin: 0;
+      color: #e9fff0;
+      font: 16px/1.55 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      -webkit-font-smoothing: antialiased;
+    }
+    /* The field sits behind the whole page and keeps reacting as you scroll. */
+    glyph-field.backdrop { position: fixed; inset: 0; z-index: -1; }
+
+    .hero {
+      min-height: 100svh;
+      display: grid;
+      place-content: center;
+      justify-items: center;
+      gap: 14px;
+      padding: 24px 16px;
+      text-align: center;
+    }
+    h1 {
+      margin: 0;
+      font: 600 clamp(2.2rem, 9vw, 5.5rem)/1 system-ui, -apple-system, "Segoe UI", sans-serif;
+      letter-spacing: -0.03em;
+      text-wrap: balance;
+      text-shadow: 0 0 40px #000, 0 0 12px #000;
+    }
+    .tag { margin: 0; font-size: 0.75rem; letter-spacing: 0.3em; text-transform: uppercase; opacity: 0.75; }
+
+    .hud {
+      position: fixed; left: 0; right: 0; bottom: 0;
+      display: flex; justify-content: space-between; gap: 12px;
+      padding: 12px 16px;
+      font-size: 0.68rem; letter-spacing: 0.14em; text-transform: uppercase;
+      opacity: 0.7; pointer-events: none;
+    }
+
+    main { max-width: 720px; margin: 0 auto; padding: 0 16px 30vh; display: grid; gap: 40vh; }
+    section {
+      padding: clamp(18px, 4vw, 32px);
+      border: 1px solid rgba(47, 211, 107, 0.35);
+      background: rgba(0, 0, 0, 0.72);
+      backdrop-filter: blur(6px);
+      -webkit-backdrop-filter: blur(6px);
+    }
+    h2 { margin: 0 0 10px; font-size: 0.8rem; letter-spacing: 0.2em; text-transform: uppercase; color: #2fd36b; }
+    p { margin: 0 0 12px; }
+    p:last-child { margin-bottom: 0; }
+    pre {
+      margin: 0; padding: 14px; overflow-x: auto;
+      background: #030906; border: 1px solid rgba(47, 211, 107, 0.2);
+      font-size: 0.82rem; line-height: 1.5; color: #b9f5cf;
+    }
+  </style>
+</head>
+<body>
+  <glyph-field class="backdrop"></glyph-field>
+
+  <header class="hero">
+    <h1>Glyph field</h1>
+    <p class="tag">Move &middot; Click &middot; Scroll</p>
+  </header>
+
+  <main>
+    <section>
+      <h2>Reactive</h2>
+      <p>The flow bends and brightens around your pointer, a click or tap sends out a ripple, and scrolling pans the field and speeds it up.</p>
+      <p>It resizes with its container, pauses when off screen, and holds still for visitors who prefer reduced motion.</p>
+    </section>
+
+    <section>
+      <h2>Drop-in</h2>
+      <pre><code>&lt;script src="glyph-field.js" defer&gt;&lt;/script&gt;
+
+&lt;glyph-field
+  color="#2fd36b"
+  glow="#e9fff0"
+  glyphs=" -=+o*#%@"
+  speed="1"&gt;
+&lt;/glyph-field&gt;</code></pre>
+    </section>
+  </main>
+
+  <div class="hud" aria-hidden="true"><span>WebGL &middot; live</span><span>Interactive</span></div>
+</body>
+</html>
